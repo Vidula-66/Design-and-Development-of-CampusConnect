@@ -16,6 +16,7 @@ CORS(app, resources={
             "https://design-and-development-of-campusconnect.vercel.app",
             "https://design-and-development-of-campusconnect-frontend-3kepr8rek.vercel.app"
             "https://design-and-development-of-campusconnect-frontend-68rc5oqm0.vercel.app"
+            "https://design-and-development-of-campusconnect-frontend-c2vb090wk.vercel.app"
         ]
     }
 })
