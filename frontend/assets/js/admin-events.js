@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     async function loadEvents() {
         try {
             const response = await fetch(
-                "http://127.0.0.1:5000/api/admin/events"
+                `${API_BASE_URL}/api/admin/events`
             );
 
             const result = await response.json();
@@ -97,8 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 try {
     const url = editId
-        ? `http://127.0.0.1:5000/api/admin/events/${editId}`
-        : "http://127.0.0.1:5000/api/admin/events";
+        ? `${API_BASE_URL}/api/admin/events/${editId}`
+        : `${API_BASE_URL}/api/admin/events`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -151,7 +151,7 @@ eventsList.addEventListener("click", async (event) => {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/api/admin/events"
+            `${API_BASE_URL}/api/admin/events`
         );
 
         const result = await response.json();
@@ -212,7 +212,7 @@ eventsList.addEventListener("click", async (event) => {
 
         try {
             const response = await fetch(
-                `http://127.0.0.1:5000/api/admin/events/${eventId}/registrations`
+                `${API_BASE_URL}/api/admin/events/${eventId}/registrations`
             );
 
             const result = await response.json();
@@ -294,7 +294,7 @@ eventsList.addEventListener("click", async (event) => {
 
         try {
             const response = await fetch(
-                `http://127.0.0.1:5000/api/admin/events/${eventId}`,
+                `${API_BASE_URL}/api/admin/events/${eventId}`,
                 {
                     method: "DELETE"
                 }

@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             const response = await fetch(
-                "https://campusconnect-backend-de03.onrender.com/api/alumni/login",
+                `${API_BASE_URL}/api/alumni/login`,
                 {
                     method: "POST",
                     headers: {

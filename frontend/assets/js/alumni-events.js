@@ -62,54 +62,83 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function renderEvents(events) {
-        if (!eventsGrid) return;
+    if (!eventsGrid) return;
 
-        if (!events || events.length === 0) {
-            eventsGrid.innerHTML = "<p>No upcoming events available.</p>";
-            return;
-        }
+    eventsGrid.innerHTML = "";
 
-        eventsGrid.innerHTML = "";
-
-        events.forEach(function (event) {
-            const dateInfo = formatDate(event.event_date);
-            const dateDay = typeof dateInfo === "string" ? "--" : dateInfo.day;
-            const dateMonth = typeof dateInfo === "string"
-                ? dateInfo
-                : dateInfo.monthYear;
-
-            const card = document.createElement("article");
-            card.className = "event-card";
-
-            card.innerHTML = `
-                <div class="event-card-date">
-                    <strong>${dateDay}</strong>
-                    <span>${dateMonth}</span>
-                </div>
-
-                <div class="event-card-content">
-                    <span class="event-category">COLLEGE EVENT</span>
-                    <h3>${event.title || "Untitled Event"}</h3>
-                    <p>${event.description || "No description available."}</p>
-
-                    <div class="event-details">
-                        <span>📍 ${event.venue || "Venue not specified"}</span>
-                        <span>🕙 ${formatTime(event.event_time) || "Time not specified"}</span>
-                    </div>
-
-                    <button
-    class="btn-primary event-register"
-    data-event-id="${event.event_id}"
-    type="button"
-    ${registeredEventIds.includes(Number(event.event_id)) ? "disabled" : ""}>
-    ${registeredEventIds.includes(Number(event.event_id)) ? "Registered" : "Register Interest"}
-</button>
-                </div>
-            `;
-
-            eventsGrid.appendChild(card);
-        });
+    if (!events || events.length === 0) {
+        eventsGrid.textContent = "No upcoming events available.";
+        return;
     }
+
+    events.forEach(function (event) {
+        const dateInfo = formatDate(event.event_date);
+
+        const dateDay = typeof dateInfo === "string" ? "--" : dateInfo.day;
+        const dateMonth = typeof dateInfo === "string"
+            ? dateInfo
+            : dateInfo.monthYear;
+
+        const card = document.createElement("article");
+        card.className = "event-card";
+
+        const dateBox = document.createElement("div");
+        dateBox.className = "event-card-date";
+
+        const day = document.createElement("strong");
+        day.textContent = dateDay;
+
+        const month = document.createElement("span");
+        month.textContent = dateMonth;
+
+        dateBox.append(day, month);
+
+        const content = document.createElement("div");
+        content.className = "event-card-content";
+
+        const category = document.createElement("span");
+        category.className = "event-category";
+        category.textContent = "COLLEGE EVENT";
+
+        const title = document.createElement("h3");
+        title.textContent = event.title || "Untitled Event";
+
+        const description = document.createElement("p");
+        description.textContent =
+            event.description || "No description available.";
+
+        const details = document.createElement("div");
+        details.className = "event-details";
+
+        const venue = document.createElement("span");
+        venue.textContent = "📍 " + (event.venue || "Venue not specified");
+
+        const time = document.createElement("span");
+        time.textContent =
+            "🕙 " + (formatTime(event.event_time) || "Time not specified");
+
+        details.append(venue, time);
+
+        const button = document.createElement("button");
+        button.className = "btn-primary event-register";
+        button.dataset.eventId = event.event_id;
+        button.type = "button";
+
+        const isRegistered = registeredEventIds.includes(
+            Number(event.event_id)
+        );
+
+        button.disabled = isRegistered;
+        button.textContent = isRegistered
+            ? "Registered"
+            : "Register Interest";
+
+        content.append(category, title, description, details, button);
+        card.append(dateBox, content);
+
+        eventsGrid.appendChild(card);
+    });
+}
 
     async function loadEvents() {
     if (eventsGrid) {
@@ -124,8 +153,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const [eventsResponse, registrationsResponse] = await Promise.all([
-            fetch("http://127.0.0.1:5000/api/events"),
-            fetch(`http://127.0.0.1:5000/api/alumni/${alumni.alumni_id}/event-registrations`)
+            fetch(`${API_BASE_URL}/api/events`),
+            fetch(`${API_BASE_URL}/api/alumni/${alumni.alumni_id}/event-registrations`)
         ]);
 
         const eventsResult = await eventsResponse.json();
@@ -179,7 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
             const response = await fetch(
-                `http://127.0.0.1:5000/api/events/${eventId}/register`,
+                `${API_BASE_URL}/api/events/${eventId}/register`,
                 {
                     method: "POST",
                     headers: {
@@ -200,7 +229,9 @@ document.addEventListener("DOMContentLoaded", function () {
             button.textContent = "Registered";
             showMessage(result.message || "Successfully registered for the event!", "success");
 
-            registeredEventIds.push(Number(eventId));
+            if (!registeredEventIds.includes(Number(eventId))) {
+    registeredEventIds.push(Number(eventId));
+}
 
 if (myEventCount) {
     myEventCount.textContent = String(registeredEventIds.length).padStart(2, "0");

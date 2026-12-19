@@ -141,7 +141,7 @@
                 <div class="stat-card">
                     <div class="stat-icon">▣</div>
                     <p>Upcoming Events</p>
-                    <h2>03</h2>
+                    <h2 id="upcomingEventCount">0</h2>
                     <small>Events this month</small>
                 </div>
 
@@ -150,7 +150,7 @@
                 <div class="stat-card">
                     <div class="stat-icon">✓</div>
                     <p>Profile Status</p>
-                    <h2 class="status-active">Active</h2>
+                    <h2 id="profileStatus" class="status-active">Active</h2>
                     <small>Keep your profile updated</small>
                 </div>
 
@@ -189,9 +189,9 @@
                                 Add your designation and organization
                             </p>
 
-                            <span class="verified-badge">
-                                ✓ Verified Alumni
-                            </span>
+                            <span class="verified-badge" id="verificationBadge">
+    Verification Status
+</span>
                         </div>
 
                     </div>
@@ -253,62 +253,23 @@
             </section>
 
 
-            <!-- UPCOMING EVENTS -->
-            <section class="dashboard-card events-section">
+           <!-- UPCOMING EVENTS -->
+<section class="dashboard-card events-section">
 
-                <div class="card-heading">
-                    <div>
-                        <small>STAY CONNECTED</small>
-                        <h2>Upcoming Events</h2>
-                    </div>
+    <div class="card-heading">
+        <div>
+            <small>STAY CONNECTED</small>
+            <h2>Upcoming Events</h2>
+        </div>
 
-                    <a href="events.html">
-                        View All →
-                    </a>
-                </div>
+        <a href="events.html">View All →</a>
+    </div>
 
-                <div class="event-item">
+    <div id="upcomingEventsList">
+        <p>Loading upcoming events...</p>
+    </div>
 
-                    <div class="event-date">
-                        <h2>15</h2>
-                        <span>DEC</span>
-                    </div>
-
-                    <div class="event-info">
-                        <h3>Annual Alumni Meet</h3>
-                        <p>
-                            College Auditorium · 10:00 AM
-                        </p>
-                    </div>
-
-                    <span class="event-status">
-                        Registration Open
-                    </span>
-
-                </div>
-
-                <div class="event-item">
-
-                    <div class="event-date">
-                        <h2>22</h2>
-                        <span>DEC</span>
-                    </div>
-
-                    <div class="event-info">
-                        <h3>Career Guidance Session</h3>
-                        <p>
-                            Online Session · 4:00 PM
-                        </p>
-                    </div>
-
-                    <span class="event-status">
-                        Online
-                    </span>
-
-                </div>
-
-            </section>
-
+</section>
 
             <!-- FOOTER -->
             <footer class="dashboard-footer">
@@ -323,6 +284,7 @@
 
 
 <!-- JAVASCRIPT -->
+ <script src="../assets/js/config.js"></script>
 <script src="../assets/js/alumni-common.js"></script>
 <script src="../assets/js/alumni-dashboard.js"></script>
 

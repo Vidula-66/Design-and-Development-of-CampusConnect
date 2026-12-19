@@ -1,7 +1,7 @@
 
 /* =========================================
    CAMPUSCONNECT - ADMIN PAGES JAVASCRIPT
-   Demo frontend data only
+     Dynamic frontend with MySQL API
 ========================================= */
 
 
@@ -131,7 +131,7 @@ async function loadCourses() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/api/admin/courses"
+            `${API_BASE_URL}/api/admin/courses`
         );
 
         const data = await response.json();
@@ -226,13 +226,15 @@ async function loadBatches() {
         return;
     }
 
+    if (selectedCourseElement) {
     selectedCourseElement.textContent =
         `Selected Course: ${courseName} | Choose a passing year.`;
+}
 
     try {
 
         const response = await fetch(
-            `http://127.0.0.1:5000/api/admin/batches/${courseId}`
+            `${API_BASE_URL}/api/admin/batches/${courseId}`
         );
 
         const data = await response.json();
@@ -256,12 +258,21 @@ async function loadBatches() {
             button.dataset.year = batch.passing_year;
             button.dataset.batchId = batch.batch_id;
 
-            button.innerHTML = `
-                <span class="batch-icon">🎓</span>
-                <h2>${batch.passing_year}</h2>
-                <p>Passing Year</p>
-                <span class="batch-arrow">View Alumni →</span>
-            `;
+            const icon = document.createElement("span");
+icon.className = "batch-icon";
+icon.textContent = "🎓";
+
+const heading = document.createElement("h2");
+heading.textContent = batch.passing_year;
+
+const description = document.createElement("p");
+description.textContent = "Passing Year";
+
+const arrow = document.createElement("span");
+arrow.className = "batch-arrow";
+arrow.textContent = "View Alumni →";
+
+button.append(icon, heading, description, arrow);
 
             batchGrid.appendChild(button);
         });
@@ -318,7 +329,7 @@ let courseList = [];
 async function loadCourseFilters() {
 
     const response = await fetch(
-        "http://127.0.0.1:5000/api/admin/courses"
+        `${API_BASE_URL}/api/admin/courses`
     );
 
     const data = await response.json();
@@ -357,7 +368,7 @@ async function loadBatchFilters(courseName) {
     if (!selectedCourse) return;
 
     const response = await fetch(
-        `http://127.0.0.1:5000/api/admin/batches/${selectedCourse.course_id}`
+        `${API_BASE_URL}/api/admin/batches/${selectedCourse.course_id}`
     );
 
     const data = await response.json();
@@ -387,14 +398,14 @@ async function loadAlumniRecords() {
 
         alumniTableBody.innerHTML = `
             <tr>
-                <td colspan="6" style="text-align:center;">
+                <td colspan="7" style="text-align:center;">
                     Loading alumni records...
                 </td>
             </tr>
         `;
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/admin/verification"
+            `${API_BASE_URL}/api/admin/verification`
         );
 
         const data = await response.json();
@@ -411,13 +422,15 @@ async function loadAlumniRecords() {
 
         alumniTableBody.innerHTML = `
             <tr>
-                <td colspan="6" style="text-align:center;">
+                <td colspan="7" style="text-align:center;">
                     Unable to load alumni records.
                 </td>
             </tr>
         `;
 
-        recordCount.textContent = "0 Alumni Records";
+        if (recordCount) {
+    recordCount.textContent = "0 Alumni Records";
+}
     }
 }
 
@@ -470,7 +483,7 @@ if (alumni.profile_photo) {
     const img = document.createElement("img");
 
     img.src =
-        `http://127.0.0.1:5000/api/alumni/photo/${encodeURIComponent(alumni.profile_photo)}`;
+        `${API_BASE_URL}/api/alumni/photo/${encodeURIComponent(alumni.profile_photo)}`;
 
     img.alt = alumni.full_name + " Profile";
 
@@ -549,10 +562,10 @@ profileCell.appendChild(avatar);
 // FILTER ALUMNI
 function filterAlumni() {
 
-    const search = searchInput.value.toLowerCase().trim();
-    const course = courseFilter.value;
-    const batch = batchFilter.value;
-    const status = statusFilter.value;
+    const search = searchInput?.value.toLowerCase().trim() || "";
+const course = courseFilter?.value || "";
+const batch = batchFilter?.value || "";
+const status = statusFilter?.value || "";
 
     let visibleCount = 0;
 
@@ -586,10 +599,13 @@ function filterAlumni() {
         }
     });
 
-    recordCount.textContent =
-        `${visibleCount} Alumni Records`;
+    if (recordCount) {
+    recordCount.textContent = `${visibleCount} Alumni Records`;
+}
 
+if (noResults) {
     noResults.hidden = visibleCount !== 0;
+}
 }
 
 
@@ -676,133 +692,9 @@ if (alumniTableBody) {
 
 
 
-// 10. ALUMNI PROFILE DATA
-
-const alumniProfiles = {
-
-   
-1: {
-    name: "Rahul Sharma",
-    email: "rahul@gmail.com",
-    phone: "+91 9876543210",
-    location: "Nashik, Maharashtra",
-    course: "BCA",
-    batch: "2022",
-    college: "CampusConnect College",
-    status: "Pending",
-
-    workExperiences: [
-        {
-            company: "ABC Technologies",
-            designation: "Software Developer",
-            employmentType: "Full-time",
-            startDate: "2022-06",
-            endDate: "",
-            current: true,
-            description: "Working on software development."
-        },
-        {
-            company: "XYZ Solutions",
-            designation: "Junior Developer",
-            employmentType: "Internship",
-            startDate: "2021-01",
-            endDate: "2021-06",
-            current: false,
-            description: "Worked on web development projects."
-        }
-    ]
-},
 
 
-    2: {
-        name: "Ananya Patil",
-        email: "ananya@gmail.com",
-        phone: "+91 9876543211",
-        location: "Pune, Maharashtra",
-        course: "B.Sc Computer Science",
-        batch: "2023",
-        college: "CampusConnect College",
-        status: "Verified",
-        designation: "Web Developer",
-        company: "XYZ Solutions",
-        experience: "1 Year"
-    },
 
-    3: {
-        name: "Sneha Kulkarni",
-        email: "sneha@gmail.com",
-        phone: "+91 9876543212",
-        location: "Mumbai, Maharashtra",
-        course: "BCA",
-        batch: "2021",
-        college: "CampusConnect College",
-        status: "Pending",
-        designation: "UI Designer",
-        company: "Design Studio",
-        experience: "3 Years"
-    },
-
-    4: {
-        name: "Aditya More",
-        email: "aditya@gmail.com",
-        phone: "+91 9876543213",
-        location: "Nashik, Maharashtra",
-        course: "B.Sc Information Technology",
-        batch: "2020",
-        college: "CampusConnect College",
-        status: "Verified",
-        designation: "IT Analyst",
-        company: "Tech Solutions",
-        experience: "4 Years"
-    },
-
-    5: {
-        name: "Priya Gupta",
-        email: "priya@gmail.com",
-        phone: "+91 9876543214",
-        location: "Pune, Maharashtra",
-        course: "BCA",
-        batch: "2024",
-        college: "CampusConnect College",
-        status: "Rejected",
-        designation: "Fresher",
-        company: "Not Available",
-        experience: "Fresher"
-    },
-
-    6: {
-        name: "Neha Joshi",
-        email: "neha@gmail.com",
-        phone: "+91 9876543215",
-        location: "Nashik, Maharashtra",
-        course: "MCA",
-        batch: "2024",
-        college: "CampusConnect College",
-        status: "Verified",
-        designation: "Software Engineer",
-        company: "ABC Technologies",
-        experience: "1 Year"
-    }
-
-};
-
-
-// 11. VIEW ALUMNI PROFILE
-
-document.querySelectorAll(".view-profile").forEach(button => {
-    button.addEventListener("click", function () {
-        const id = this.dataset.id;
-
-        if (alumniProfiles[id]) {
-            sessionStorage.setItem(
-                "selectedAlumni",
-                JSON.stringify(alumniProfiles[id])
-            );
-
-            window.location.href = `view-profile.html?id=${id}`;
-        }
-    });
-});
 
 
 
@@ -826,7 +718,7 @@ async function loadAlumniProfile() {
     try {
 
         const response = await fetch(
-            `http://127.0.0.1:5000/api/alumni/profile/${profileId}`
+            `${API_BASE_URL}/api/alumni/profile/${profileId}`
         );
 
         const data = await response.json();
@@ -882,7 +774,7 @@ if (profilePhoto && profileInitials) {
         };
 
         profilePhoto.src =
-            `http://127.0.0.1:5000/api/alumni/photo/${encodeURIComponent(alumni.profile_photo)}`;
+            `${API_BASE_URL}/api/alumni/photo/${encodeURIComponent(alumni.profile_photo)}`;
 
         profilePhoto.style.display = "block";
         profileInitials.style.display = "none";
@@ -998,7 +890,7 @@ async function loadVerificationRecords() {
         `;
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/admin/verification"
+            `${API_BASE_URL}/api/admin/verification`
         );
 
         const data = await response.json();
@@ -1015,7 +907,7 @@ async function loadVerificationRecords() {
 
         verificationTableBody.innerHTML = `
             <tr>
-                <td colspan="6" style="text-align:center;">
+                <td colspan="7" style="text-align:center;">
                     Unable to load alumni records.
                 </td>
             </tr>
@@ -1134,9 +1026,13 @@ function updateVerificationCounts(alumniList) {
         item => item.verification_status === "Rejected"
     ).length;
 
-    document.getElementById("pendingCount").textContent = pending;
-    document.getElementById("verifiedCount").textContent = verified;
-    document.getElementById("rejectedCount").textContent = rejected;
+const pendingElement = document.getElementById("pendingCount");
+const verifiedElement = document.getElementById("verifiedCount");
+const rejectedElement = document.getElementById("rejectedCount");
+
+if (pendingElement) pendingElement.textContent = pending;
+if (verifiedElement) verifiedElement.textContent = verified;
+if (rejectedElement) rejectedElement.textContent = rejected;
 
 }
 
@@ -1192,7 +1088,7 @@ if (verificationTableBody) {
         try {
 
             const response = await fetch(
-                `http://127.0.0.1:5000/api/admin/verification/${alumniId}`,
+                `${API_BASE_URL}/api/admin/verification/${alumniId}`,
                 {
                     method: "POST",
                     headers: {

@@ -7,7 +7,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const API_URL = "http://127.0.0.1:5000/api/alumni/profile";
+    const API_URL = `${API_BASE_URL}/api/alumni/profile`;
 
     const profileForm = document.getElementById("profileForm");
     const profileMessage = document.getElementById("profileMessage");
@@ -22,7 +22,7 @@ const uploadPhotoBtn = document.getElementById("uploadPhotoBtn");
 const changePhotoBtn = document.getElementById("changePhotoBtn");
 const removePhotoBtn = document.getElementById("removePhotoBtn");
 
-const PHOTO_API = "http://127.0.0.1:5000/api/alumni";
+const PHOTO_API = `${API_BASE_URL}/api/alumni`;
 
     const LOGIN_KEY = "campusconnectLoggedInAlumni";
 
@@ -133,6 +133,7 @@ const PHOTO_API = "http://127.0.0.1:5000/api/alumni";
 
         if (uploadPhotoBtn) uploadPhotoBtn.style.display = "inline-block";
         if (changePhotoBtn) changePhotoBtn.style.display = "none";
+        if (removePhotoBtn) removePhotoBtn.style.display = "none";
         
         return;
     }
@@ -405,6 +406,20 @@ const PHOTO_API = "http://127.0.0.1:5000/api/alumni";
             }
 
             savedProfile = result.profile;
+            // Update verification status
+const verificationBadge = document.getElementById("profileVerificationBadge");
+
+if (verificationBadge) {
+    const status = (savedProfile.verification_status || "Pending").toLowerCase();
+
+    if (status === "verified") {
+        verificationBadge.textContent = "✓ Verified Alumni";
+    } else if (status === "rejected") {
+        verificationBadge.textContent = "✕ Verification Rejected";
+    } else {
+        verificationBadge.textContent = "⏳ Verification Pending";
+    }
+}
 
             loadProfileFields();
 
@@ -612,6 +627,12 @@ if (removePhotoBtn) {
             savedProfile.profile_photo = "";
 
             displayProfilePhoto("");
+            loggedInAlumni.profile_photo = "";
+
+localStorage.setItem(
+    LOGIN_KEY,
+    JSON.stringify(loggedInAlumni)
+);
 
             showMessage(
                 "Profile photo removed successfully!",
@@ -677,9 +698,23 @@ if (profilePhotoInput) {
             }
 
             // Save the returned filename in the current profile object
-            const filename = result.photo_url.split("/").pop();
+            if (!result.photo_url) {
+    throw new Error("Photo uploaded but image URL was not returned.");
+}
+
+const filename = result.photo_url.split("/").pop();
+
+if (!filename) {
+    throw new Error("Invalid profile photo URL.");
+}
 
             savedProfile.profile_photo = filename;
+            loggedInAlumni.profile_photo = filename;
+
+localStorage.setItem(
+    LOGIN_KEY,
+    JSON.stringify(loggedInAlumni)
+);
 
         // Display the newly uploaded image
             displayProfilePhoto(filename);
