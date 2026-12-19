@@ -9,7 +9,12 @@ from flask_cors import CORS
 app = Flask(__name__)
 
 CORS(app, resources={
-    r"/api/*": {"origins": "http://localhost:5500"}
+    r"/api/*": {
+        "origins": [
+            "http://localhost:5500",
+            "https://design-and-development-of-campusconnect.vercel.app"
+        ]
+    }
 })
 app.register_blueprint(admin_bp)
 app.register_blueprint(alumni_bp)
