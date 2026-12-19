@@ -12,7 +12,7 @@ CORS(app, resources={
     r"/api/*": {
         "origins": [
             "http://localhost:5500",
-            "https://design-and-development-of-campusconnect-frontend-nddnmffda.vercel.app"
+            "https://design-and-development-of-campuscon.vercel.app"
         ]
     }
 })
